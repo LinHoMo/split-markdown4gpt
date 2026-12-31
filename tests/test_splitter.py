@@ -290,6 +290,22 @@ def test_build_populates_sections():
     assert len(s.md_sections) >= 1
 
 
+@pytest.mark.parametrize("next_md", [SIMPLE_MD, ""], ids=["new-document", "empty"])
+def test_reused_splitter_matches_a_fresh_splitter(next_md):
+    s = MarkdownLLMSplitter()
+    s.split(MULTI_HEADING_MD)
+    assert s.split(next_md) == split(next_md)
+
+
+def test_repeated_build_preserves_sections_and_token_counts():
+    s = MarkdownLLMSplitter()
+    s.load_md_str(MULTI_HEADING_MD)
+    s.build()
+    first = s.list_section_dicts()
+    s.build()
+    assert s.list_section_dicts() == first
+
+
 def test_list_section_dicts_structure():
     s = MarkdownLLMSplitter()
     s.load_md_str(SIMPLE_MD)

@@ -202,6 +202,7 @@ class MarkdownLLMSplitter:
         containing the rendered Markdown fragment.
         """
         self.md_doc = Document(self.md_str)
+        self.md_dict = defaultdict(list)
         current_level = 0
         current_dict = self.md_dict
         dict_stack: list[defaultdict] = [current_dict]
